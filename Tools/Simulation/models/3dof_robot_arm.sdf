@@ -1,0 +1,312 @@
+<?xml version="1.0" ?>
+<sdf version="1.10">
+    <world name="robots_world">
+        <physics name="1ms" type="ignored">
+            <max_step_size>0.001</max_step_size>
+            <real_time_factor>1.0</real_time_factor>
+        </physics>
+        <plugin
+            filename="gz-sim-physics-system"
+            name="gz::sim::systems::Physics">
+        </plugin>
+        <plugin
+            filename="gz-sim-user-commands-system"
+            name="gz::sim::systems::UserCommands">
+        </plugin>
+        <plugin
+            filename="gz-sim-scene-broadcaster-system"
+            name="gz::sim::systems::SceneBroadcaster">
+        </plugin>
+
+
+
+        <light type="directional" name="sun">
+            <cast_shadows>true</cast_shadows>
+            <pose>0 0 10 0 0 0</pose>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+            <specular>0.2 0.2 0.2 1</specular>
+            <attenuation>
+                <range>1000</range>
+                <constant>0.9</constant>
+                <linear>0.01</linear>
+                <quadratic>0.001</quadratic>
+            </attenuation>
+            <direction>-0.5 0.1 -0.9</direction>
+        </light>
+
+        <model name="ground_plane">
+            <static>true</static>
+            <link name="link">
+                <collision name="collision">
+                <geometry>
+                    <plane>
+                    <normal>0 0 1</normal>
+                    </plane>
+                </geometry>
+                </collision>
+                <visual name="visual">
+                <geometry>
+                    <plane>
+                    <normal>0 0 1</normal>
+                    <size>100 100</size>
+                    </plane>
+                </geometry>
+                <material>
+                    <ambient>0.8 0.8 0.8 1</ambient>
+                    <diffuse>0.8 0.8 0.8 1</diffuse>
+                    <specular>0.8 0.8 0.8 1</specular>
+                </material>
+                </visual>
+            </link>
+        </model>
+
+        <!-- robot model -->
+        <model name='robot' canonical_link='base'>
+            <pose relative_to='world'>0 0 0 0 0 0</pose>
+
+            <!-- BASE -->
+            <link name='base'>
+                <pose relative_to='__model__'>0 0 0.2 0 0 0</pose>
+                <!-- cycliner of radius 0.3m and height 0.3m with 0.1kg mass -->
+                <inertial>
+                    <mass>0.1</mass>
+                    <inertia>
+                        <ixx>0.000333</ixx>
+                        <ixy>0</ixy>
+                        <ixz>0</ixz>
+                        <iyy>0.000333</iyy>
+                        <iyz>0</iyz>
+                        <izz>0.0005</izz>
+                    </inertia>
+                </inertial>
+                <visual name='visual'>
+                    <geometry>
+                        <cylinder>
+                            <radius>0.4</radius>
+                            <length>0.4</length>
+                        </cylinder>
+                    </geometry>
+                    <material>
+                        <ambient>1.0 0.0 0.0 1</ambient>
+                        <diffuse>1.0 0.0 0.0 1</diffuse>
+                        <specular>1.0 0.0 0.0 1</specular>
+                    </material>
+                </visual>
+                <collision name='collision'>
+                    <geometry>
+                        <cylinder>
+                            <radius>0.4</radius>
+                            <length>0.4</length>
+                        </cylinder>
+                    </geometry>
+                </collision>
+            </link>
+
+            <!-- FIRST ARM -->
+            <link name="arm1">
+                <pose relative_to="__model__">0 0 0.6 0 0 0</pose>
+                <!-- cylinder with radius of 0.1m and height of 0.5m with a 0.1 kg mass -->
+                <inertial>
+                    <mass>0.1</mass>
+                    <inertia>
+                        <ixx>0.000333</ixx>
+                        <ixy>0</ixy>
+                        <ixz>0</ixz>
+                        <iyy>0.000333</iyy>
+                        <iyz>0</iyz>
+                        <izz>0.0005</izz>
+                    </inertia>
+                </inertial>
+                <visual name='visual'>
+                    <geometry>
+                        <cylinder>
+                            <radius>0.1</radius>
+                            <length>0.4</length>
+                        </cylinder>
+                    </geometry>
+                    <material>
+                        <ambient>0.0 0.0 1.0 1</ambient>
+                        <diffuse>0.0 0.0 1.0 1</diffuse>
+                        <specular>0.0 0.0 1.0 1</specular>
+                    </material>
+                </visual>
+                <collision name='collision'>
+                    <geometry>
+                        <cylinder>
+                            <radius>0.1</radius>
+                            <length>0.4</length>
+                        </cylinder>
+                    </geometry>
+                </collision>
+            </link>
+
+            <!-- SECOND ARM -->
+            <link name="arm2">
+                <pose relative_to="__model__">0 0 1.1 0 0 0</pose>
+                <!-- cylinder with radius of 0.1m and height of 0.5m with a 0.1 kg mass -->
+                <inertial>
+                    <mass>0.1</mass>
+                    <inertia>
+                        <ixx>0.000333</ixx>
+                        <ixy>0</ixy>
+                        <ixz>0</ixz>
+                        <iyy>0.000333</iyy>
+                        <iyz>0</iyz>
+                        <izz>0.0005</izz>
+                    </inertia>
+                </inertial>
+                <visual name='visual'>
+                    <geometry>
+                        <cylinder>
+                            <radius>0.1</radius>
+                            <length>0.6</length>
+                        </cylinder>
+                    </geometry>
+                    <material>
+                        <ambient>1.0 0.0 0.0 1</ambient>
+                        <diffuse>1.0 0.0 0.0 1</diffuse>
+                        <specular>1.0 0.0 0.0 1</specular>
+                    </material>
+                </visual>
+                <collision name='collision'>
+                    <geometry>
+                        <cylinder>
+                            <radius>0.1</radius>
+                            <length>0.6</length>
+                        </cylinder>
+                    </geometry>
+                </collision>
+            </link>     
+
+            <!-- THIRD ARM -->
+            <link name="arm3">
+                <pose relative_to="__model__">0 0 1.7 0 0 0</pose>
+                <!-- cylinder with radius of 0.1m and height of 0.5m with a 0.1 kg mass -->
+                <inertial>
+                    <mass>0.1</mass>
+                    <inertia>
+                        <ixx>0.000333</ixx>
+                        <ixy>0</ixy>
+                        <ixz>0</ixz>
+                        <iyy>0.000333</iyy>
+                        <iyz>0</iyz>
+                        <izz>0.0005</izz>
+                    </inertia>
+                </inertial>
+                <visual name='visual'>
+                    <geometry>
+                        <cylinder>
+                            <radius>0.1</radius>
+                            <length>0.6</length>
+                        </cylinder>
+                    </geometry>
+                    <material>
+                        <ambient>0.0 0.0 1.0 1</ambient>
+                        <diffuse>0.0 0.0 1.0 1</diffuse>
+                        <specular>0.0 0.0 1.0 1</specular>
+                    </material>
+                </visual>
+                <collision name='collision'>
+                    <geometry>
+                        <cylinder>
+                            <radius>0.1</radius>
+                            <length>0.6</length>
+                        </cylinder>
+                    </geometry>
+                </collision>
+            </link> 
+
+            <!-- JOINTS -->
+             <!-- BASE JOINT -->
+            <joint name='base_joint' type='revolute'>
+                <pose relative_to='base'/>
+                <parent>base</parent>
+                <child>arm1</child>
+                <axis>
+                    <limit>
+                        <lower>-6.28</lower>    <!--negative infinity-->
+                        <upper>6.28</upper>     <!--positive infinity-->
+                        <effort>1e6</effort>
+                    </limit>    
+                </axis>
+            </joint>
+
+            <plugin
+                filename="gz-sim-joint-controller-system"
+                name="gz::sim::systems::JointController">
+                <joint_name>base_joint</joint_name>
+                <initial_velocity>0.0</initial_velocity>
+                <topic>/robot/in/joints/base_velocity</topic>
+            </plugin>
+
+            <plugin
+                filename="gz-sim-joint-state-publisher-system"
+                name="gz::sim::systems::JointStatePublisher">
+                <joint_name>base_joint</joint_name>
+                <topic>/robot/out/joints/base_position</topic>
+            </plugin>
+
+            <!-- ARM1 JOINT -->
+            <joint name='arm1_joint' type='revolute'>
+                <pose relative_to='arm1'>0 0 0.2 0 0 0</pose>
+                <parent>arm1</parent>
+                <child>arm2</child>
+                <axis>
+                   <xyz expressed_in='__model__'>1 0 0</xyz> 
+                    <limit>
+                        <lower>-1.57</lower>    <!--negative infinity-->
+                        <upper>1.57</upper>     <!--positive infinity-->
+                        <effort>1e6</effort>
+                    </limit>
+                </axis>
+            </joint>
+
+            <plugin
+                filename="gz-sim-joint-controller-system"
+                name="gz::sim::systems::JointController">
+                <joint_name>arm1_joint</joint_name>
+                <initial_velocity>0.0</initial_velocity>
+                <topic>/robot/in/joints/arm1_velocity</topic>
+            </plugin>
+
+            <plugin
+                filename="gz-sim-joint-state-publisher-system"
+                name="gz::sim::systems::JointStatePublisher">
+                <joint_name>arm1_joint</joint_name>
+                <topic>/robot/out/joints/arm1_position</topic>
+            </plugin>
+
+            <!-- ARM2 JOINT -->
+            <joint name='arm2_joint' type='revolute'>
+                <pose relative_to='arm2'>0 0 0.3 0 0 0</pose>
+                <parent>arm2</parent>
+                <child>arm3</child>
+                <axis>
+                   <xyz expressed_in='__model__'>1 0 0</xyz> 
+                    <limit>
+                        <lower>-3.14</lower>    <!--negative infinity-->
+                        <upper>3.14</upper>     <!--positive infinity-->
+                        <effort>1e6</effort>
+                    </limit>                   
+                </axis>
+            </joint>
+
+            <plugin
+                filename="gz-sim-joint-controller-system"
+                name="gz::sim::systems::JointController">
+                <joint_name>arm2_joint</joint_name>
+                <initial_velocity>0.0</initial_velocity>
+                <topic>/robot/in/joints/arm2_velocity</topic>
+            </plugin>
+
+
+            <plugin
+                filename="gz-sim-joint-state-publisher-system"
+                name="gz::sim::systems::JointStatePublisher">
+                <joint_name>arm2_joint</joint_name>
+                <topic>/robot/out/joints/arm2_position</topic>
+            </plugin>
+
+        </model>
+    </world>
+</sdf>

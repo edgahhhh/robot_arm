@@ -1,0 +1,16 @@
+[project]
+name = "robot-control"
+version = "0.1.0"
+description = "Add your description here"
+authors = [
+    { name = "Edgar Hernandez", email = "ehernandez7419@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+robot-control = "robot_control:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"

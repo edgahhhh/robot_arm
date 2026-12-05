@@ -1,0 +1,42 @@
+{
+    "name": "robot_arm_dev",
+    "image": "ros-jazzy-gz-sim:latest",
+    "containerUser": "ubuntu",
+    "workspaceFolder": "/workspace",
+    "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+    "runArgs": [
+        "--userns=keep-id",
+        "--network=host",
+        "--ipc=host",
+        "--device=/dev/dri",
+        // this should help with the mesa
+        "--group-add=keep-groups",
+        // mount the x11.unix socket
+        "-v", "/tmp/.X11-unix:/tmp/.X11-unix",
+        // mount the cached xauthority
+        "-v", "/tmp/container_env/.xauth:/tmp/.container.xauth:ro"
+    ],
+    "containerEnv": {
+        "DISPLAY": "${localEnv:DISPLAY}",
+        "XAUTHORITY": "/tmp/.container.xauth",
+        "QT_X11_NO_MITSHM": "1",
+        "GZ_IP": "127.0.0.1"
+    },
+
+    "postCreateCommand": "bash /workspace/Tools/helpers/devcontainer_post_create.sh",
+
+    // TODO: forward ports
+    "forwardPorts": [],
+
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-python.vscode-python-envs",
+                "ms-python.vscode-pylance",
+                "ms-python.debugpy",
+                "charliermarsh.ruff"
+            ]
+        }
+    }
+}

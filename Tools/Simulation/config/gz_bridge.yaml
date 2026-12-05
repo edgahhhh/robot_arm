@@ -1,0 +1,46 @@
+# bridge yaml
+
+- ros_topic_name: "/robot/joints/base_state"
+  gz_topic_name: "/robot/out/joints/base_position"
+  ros_type_name: "sensor_msgs/msg/JointState" 
+  gz_type_name: "gz.msgs.Model" 
+  direction: "GZ_TO_ROS"
+  qos_profile: SENSOR_DATA
+
+- ros_topic_name: "/robot/joints/arm1_state"
+  gz_topic_name: "/robot/out/joints/arm1_position"
+  ros_type_name: "sensor_msgs/msg/JointState" 
+  gz_type_name: "gz.msgs.Model" 
+  direction: "GZ_TO_ROS"
+  qos_profile: SENSOR_DATA
+
+
+- ros_topic_name: "/robot/joints/arm2_state"
+  gz_topic_name: "/robot/out/joints/arm2_position"
+  ros_type_name: "sensor_msgs/msg/JointState" 
+  gz_type_name: "gz.msgs.Model" 
+  direction: "GZ_TO_ROS"
+  qos_profile: SENSOR_DATA
+
+
+- ros_topic_name: "/robot/setpoint/base_velocity"
+  gz_topic_name: "/robot/in/joints/base_velocity"
+  ros_type_name: "std_msgs/msg/Float64" 
+  gz_type_name: "gz.msgs.Double" 
+  direction: "ROS_TO_GZ"
+  qos_profile: SENSOR_DATA
+
+
+- ros_topic_name: "/robot/setpoint/arm1_velocity"
+  gz_topic_name: "/robot/in/joints/arm1_velocity"
+  ros_type_name: "std_msgs/msg/Float64" 
+  gz_type_name: "gz.msgs.Double" 
+  direction: "ROS_TO_GZ"
+  qos_profile: SENSOR_DATA
+
+- ros_topic_name: "/robot/setpoint/arm2_velocity"
+  gz_topic_name: "/robot/in/joints/arm2_velocity"
+  ros_type_name: "std_msgs/msg/Float64" 
+  gz_type_name: "gz.msgs.Double" 
+  direction: "ROS_TO_GZ"
+  qos_profile: SENSOR_DATA
