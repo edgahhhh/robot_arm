@@ -226,3 +226,6 @@ __marimo__/
 .vscode/
 
 # colcon packages
+build/
+install/
+log/

@@ -6,6 +6,11 @@ RzRyRy robot configuration
 import numpy as np
 
 
+def _wrap(a):
+    """wrap angle(s) to [-pi, pi)"""
+    return (a + np.pi) % (2 * np.pi) - np.pi
+
+
 def _R_x(th: float):
     """get x rotation from theta"""
     c, s = np.cos(th), np.sin(th)
@@ -125,3 +130,64 @@ def get_jacobians(
     ).T
     J_w = np.stack([w1, w2, w3]).T
     return J_v, J_w
+
+
+def inverse_kinematics(
+    p: np.ndarray,
+    th0: np.ndarray,
+    L1: float,
+    L2: float,
+    L3: float,
+    L4: float,
+    tol: float = 1e-9,
+) -> np.ndarray:
+    """compute inverse kinematics for robot
+    finds the joint positions that will get end effector in the desired position
+    (end effector orientation is ignored)
+
+    There are up to 4 solutions (elbow up/down, and base turned toward or away
+    from the target). The one closest to th0 is returned.
+
+    Arguments:
+        p:
+            np array [x y z] of the desired end effector position in the inertial ref frame
+        th0:
+            np array [th1, th2, th3] of the initial guess for the joint positions
+        L1, L2, L3, L4:
+            link lengths, same meaning as in forwardkin_transformation
+
+    Returns:
+        np array [th1, th2, th3] in radians, wrapped to [-pi, pi)
+
+    Raises:
+        ValueError if the target is out of reach
+    """
+    x, y, z = map(float, p)
+    th0 = np.asarray(th0, float)
+    a, b = L3, L4
+
+    h = z - L1 - L2  # height above the shoulder joint
+    r = np.hypot(x, y)  # horizontal distance from the base axis
+
+    # base angle; undefined when the target is on the base axis, so keep the guess
+    th1_base = th0[0] if r < tol else np.arctan2(x, -y)
+
+    candidates = []
+    # rho = +r (arm reaches toward the target) or rho = -r (base turned 180 deg)
+    for rho, th1 in ((r, th1_base), (-r, th1_base + np.pi)):
+        c3 = (rho**2 + h**2 - a**2 - b**2) / (2 * a * b)
+        if abs(c3) > 1 + tol:
+            continue
+        c3 = np.clip(c3, -1.0, 1.0)
+        for s3 in (np.sqrt(1 - c3**2), -np.sqrt(1 - c3**2)):  # elbow up / down
+            th3 = np.arctan2(s3, c3)
+            th2 = np.arctan2(rho, h) - np.arctan2(b * s3, a + b * c3)
+            candidates.append(_wrap(np.array([th1, th2, th3])))
+
+    if not candidates:
+        raise ValueError(f"target {p} is out of reach")
+
+    # pick the solution closest to the initial guess (wrap-aware)
+    # (filter candidates by your joint limits here if you have them)
+    costs = [np.linalg.norm(_wrap(c - th0)) for c in candidates]
+    return candidates[int(np.argmin(costs))]

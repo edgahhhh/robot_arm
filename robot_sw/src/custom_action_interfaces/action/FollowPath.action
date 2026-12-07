@@ -1,0 +1,13 @@
+# follow path action
+
+# Goal: positions of the waypoints in a path
+nav_msgs/Path path
+---
+# Result
+float64[3] final_position
+bool success
+---
+# Feedback
+geometry_msgs/PoseStamped current_pose
+float64 distance_remaining
+uint32 current_segment_index
