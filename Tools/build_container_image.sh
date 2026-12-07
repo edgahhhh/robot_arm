@@ -18,13 +18,6 @@ if ! git rev-parse --is-inside-work-tree > /dev/null 2>&1; then
     exit 1
 fi
 
-# require that the workspace is clean
-if ! git diff --quiet || ! git diff --cached --quiet; then
-    echo "git workspace must be clean to continue, aborting >:)." >&2
-    git status --short
-    exit 1
-fi
-
 # build a tag for the image
 GIT_HASH="$(git rev-parse --short=12 HEAD)"
 FULL_TAG="${IMAGE_NAME}:${GIT_HASH}"

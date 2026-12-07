@@ -1,0 +1,8 @@
+{
+    "python.analysis.extraPaths": [
+        "${workspaceFolder}/robot_control/src/robot_control",
+        "${workspaceFolder}/robot_sw/src/custom_action_interfaces/action",
+        "${workspaceFolder}/robot_sw/src/robot_sw"
+    ],
+    "cmake.sourceDirectory": "/workspace/robot_sw/src/custom_action_interfaces",
+}
