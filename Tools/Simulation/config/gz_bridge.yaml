@@ -28,7 +28,6 @@
   ros_type_name: "std_msgs/msg/Float64" 
   gz_type_name: "gz.msgs.Double" 
   direction: "ROS_TO_GZ"
-  qos_profile: SENSOR_DATA
 
 
 - ros_topic_name: "/robot/setpoint/arm1_velocity"
@@ -36,11 +35,9 @@
   ros_type_name: "std_msgs/msg/Float64" 
   gz_type_name: "gz.msgs.Double" 
   direction: "ROS_TO_GZ"
-  qos_profile: SENSOR_DATA
 
 - ros_topic_name: "/robot/setpoint/arm2_velocity"
   gz_topic_name: "/robot/in/joints/arm2_velocity"
   ros_type_name: "std_msgs/msg/Float64" 
   gz_type_name: "gz.msgs.Double" 
   direction: "ROS_TO_GZ"
-  qos_profile: SENSOR_DATA
